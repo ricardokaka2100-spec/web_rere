@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Web Aku</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(135deg,#0f0f23,#1a1a3e,#16213e);
+  color:#e0e0e0;
+  overflow-x:hidden;
+}
+
+/* ===== HEADER ===== */
+header{text-align:center;padding:80px 20px 60px}
+header h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:3rem;
+  background:linear-gradient(135deg,#00d4ff,#9d50bb,#ff006e);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+header p{opacity:.75;margin-top:10px}
+
+/* ===== PROFILE ===== */
+.profile{position:relative;text-align:center;padding:60px 20px}
+.profile::before{
+  content:'';
+  position:absolute;
+  top:88px;
+  left:50%;
+  transform:translateX(-50%);
+  width:140px;
+  height:140px;
+  background:radial-gradient(circle,rgba(157,80,187,.25),transparent 72%);
+  filter:blur(28px);
+  animation:softPulse 10s ease-in-out infinite;
+  z-index:0;
+}
+@keyframes softPulse{
+  0%,100%{opacity:.6;transform:translateX(-50%) scale(1)}
+  50%{opacity:1;transform:translateX(-50%) scale(1.05)}
+}
+
+.profile-card{
+  position:relative;
+  z-index:1;
+  display:inline-block;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(20px);
+  border-radius:26px;
+  padding:40px 50px;
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+.profile-image-wrapper{position:relative;display:inline-block;margin-bottom:22px}
+.profile-image-wrapper::before{
+  content:'';
+  position:absolute;
+  inset:-4px;
+  background:linear-gradient(135deg,#00d4ff,#9d50bb,#ff006e);
+  border-radius:20px;
+  animation:rotate 6s linear infinite;
+  z-index:-1;
+  opacity:.85;
+}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+.profile-image-wrapper img{
+  width:140px;height:200px;
+  object-fit:cover;
+  border-radius:18px;
+  display:block;
+}
+
+.profile h2{font-family:'Space Grotesk',sans-serif;margin-bottom:6px}
+.profile p{opacity:.7}
+
+/* ===== BIODATA ===== */
+.biodata{max-width:900px;margin:0 auto 60px;padding:0 20px}
+.biodata-card{
+  background:rgba(255,255,255,.04);
+  backdrop-filter:blur(16px);
+  border-radius:22px;
+  padding:36px;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+.biodata-card h2{
+  font-family:'Space Grotesk',sans-serif;
+  color:#00d4ff;
+  margin-bottom:20px;
+}
+.biodata ul{list-style:none}
+.biodata li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.biodata li:last-child{border-bottom:none}
+.biodata li b{color:#9d50bb}
+
+/* ===== GALLERY ===== */
+.gallery{max-width:1200px;margin:0 auto 80px;padding:0 20px}
+.gallery h2{
+  text-align:center;
+  font-family:'Space Grotesk',sans-serif;
+  color:#00d4ff;
+  margin-bottom:40px;
+}
+
+.gallery-grid{column-count:3;column-gap:24px}
+
+.gallery-item{
+  break-inside:avoid;
+  margin-bottom:24px;
+  border-radius:20px;
+  overflow:hidden;
+  background:rgba(255,255,255,.05);
+  backdrop-filter:blur(12px);
+  cursor:pointer;
+  transition:.4s ease;
+}
+.gallery-item:hover{
+  transform:translateY(-6px);
+  box-shadow:0 25px 60px rgba(157,80,187,.35);
+}
+.gallery-item img{width:100%;height:auto;display:block}
+
+/* 🔥 CAPTION FIXED (TIDAK MIRING, AESTHETIC) */
+.gallery-caption{
+  padding:14px 16px;
+  text-align:center;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:.95rem;
+  font-weight:500;
+  letter-spacing:.3px;
+  color:rgba(255,255,255,.8);
+}
+
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.75);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:999;
+}
+.modal.active{display:flex}
+.modal-content{text-align:center;max-width:90%}
+.modal-content img{
+  max-width:100%;
+  max-height:80vh;
+  border-radius:18px;
+}
+.modal-content p{margin-top:16px;opacity:.8;font-family:'Space Grotesk',sans-serif}
+.modal-close{
+  position:absolute;
+  top:20px;right:25px;
+  font-size:32px;
+  cursor:pointer;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:1024px){.gallery-grid{column-count:2}}
+@media(max-width:600px){
+  header h1{font-size:2rem}
+  .gallery-grid{column-count:1}
+  .profile-image-wrapper img{width:120px;height:170px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>👋 Halo, Ini Web Aku</h1>
+  <p>Biodata juned</p>
+</header>
+
+<section class="profile">
+  <div class="profile-card">
+    <div class="profile-image-wrapper">
+      <img src="juned.jpeg">
+    </div>
+    <h2>Margaretha</h2>
+    <p>🎮 Game | 🌄 Pemandangan | 😈 Jahil dikit</p>
+  </div>
+</section>
+
+<section class="biodata">
+  <div class="biodata-card">
+    <h2>📌 Biodata</h2>
+    <ul>
+      <li><b>Nama:</b> Margaretha (JUNED)</li>
+      <li><b>Hobi:</b> Main game(Honor of king, Roblox, Epep) & liat alam</li>
+      <li><b>Sifat:</b> jahil, cerdik, suka rusuh</li>
+      <li><b>Motto:</b> Hidup seperti larry</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gallery">
+  <h2>📸 Gallery</h2>
+  <div class="gallery-grid">
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="meme.jpeg">
+      <div class="gallery-caption">jadi kerbau dulu gw wkwkw</div>
+    </div>
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="juned.jpeg">
+      <div class="gallery-caption">ini gw ama suami gw yaa</div>
+    </div>
+    <div class="gallery-item" onclick="openModal(this)">
+      <img src="EDAN.jpeg">
+      <div class="gallery-caption">Ini kesayangan gw</div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-close" onclick="closeModal()">×</div>
+  <div class="modal-content">
+    <img id="modalImg">
+    <p id="modalCaption"></p>
+  </div>
+</div>
+
+<script>
+const modal=document.getElementById('modal');
+const modalImg=document.getElementById('modalImg');
+const modalCaption=document.getElementById('modalCaption');
+function openModal(el){
+  modal.classList.add('active');
+  modalImg.src=el.querySelector('img').src;
+  modalCaption.innerText=el.querySelector('.gallery-caption').innerText;
+}
+function closeModal(){modal.classList.remove('active')}
+</script>
+
+</body>
+</html>
